@@ -4,17 +4,17 @@
 
 A coding agent edits a training project to improve the resulting model. Robust-RSI tracks the behavior of that project separately from the model score. A project can improve on Dev while a silent training fault remains.
 
-**Private preview.** This package adapts research version `0.9.2` for local evaluation. It includes four scenario plugins, the agent protocol, 80 fault definitions, composition rules and behavioral probes. The 116 starting workspaces and their public feedback are in the companion dataset.
+**Private preview.** This package adapts research version `0.9.2` for local evaluation. It includes four scenario plugins, the agent protocol, 80 fault definitions, composition rules and behavioral probes. The 116 starting workspaces and their public feedback are in the [bundled dataset](dataset/README.md).
 
 ## Inspect and verify one project
 
-Use Linux with Python 3.12, Bubblewrap (`bwrap` on PATH) and working unprivileged user namespaces. Use an isolated environment with a CPU build of PyTorch. The version pins in `pyproject.toml` describe the reference stack. Set `DATA` to a local copy of the dataset containing `data/*.parquet`.
+Use Linux with Python 3.12, Bubblewrap (`bwrap` on PATH) and working unprivileged user namespaces. Use an isolated environment with a CPU build of PyTorch. The version pins in `pyproject.toml` describe the reference stack. Run the commands from the repository root. The four Parquet files under `dataset/data/` contain all 116 projects.
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install '.[cpu]'
-export DATA=../dataset
+export DATA="$PWD/dataset"
 rsi-benchmark list
 rsi-benchmark prepare --dataset "$DATA" --case DPO-0A0300C47B3B --mode code-only --out attempt
 cat attempt/work/TASK.md
