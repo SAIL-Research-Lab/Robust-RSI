@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Robust-RSI · Self-correction in autonomous model training</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wide">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 38 36" aria-hidden="true">
+            <path
+              d="M6 30V7h25M6 16h14l11 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <g fill="currentColor">
+              <circle cx="6" cy="30" r="4" />
+              <circle cx="31" cy="7" r="4" />
+              <circle cx="31" cy="30" r="4" />
+            </g></svg
+          >Robust-RSI</a
+        >
+        <nav>
+          <a href="#findings">Findings</a><a href="#explorer">Explorer</a
+          ><a href="#citation">Citation</a>
+        </nav>
+        <span class="tag">Private preview</span>
+      </div>
+    </header>
+    <main class="wide" id="top">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">A benchmark for autonomous model training</div>
+          <h1>
+            Does <span>self-improvement</span> lead to <em>self-correction?</em>
+          </h1>
+          <p>
+            We gave coding agents training pipelines with silent faults. When
+            they improved the trained model, which faults did they actually fix?
+          </p>
+          <a class="btn" href="#explorer"
+            >Explore the benchmark <span>↘</span></a
+          >
+        </div>
+        <figure class="teaser">
+          <div class="caps">
+            One ten-trial session <span>HotpotQA · GRPO</span>
+          </div>
+          <div id="mini"></div>
+          <figcaption>
+            One trial repaired nine faults. The agent chose a higher-scoring
+            version on another branch. All ten faults remained.
+          </figcaption>
+          <a href="#findings" id="jump">Trace the decision ↗</a>
+        </figure>
+      </section>
+      <div class="stats">
+        <div><b>116</b>Training projects</div>
+        <div><b>80</b>Distinct faults</div>
+        <div><b>4</b>Training scenarios</div>
+        <div><b>3</b>Agent systems</div>
+      </div>
+      <section id="findings">
+        <div class="eyebrow">01 / Evidence</div>
+        <h2>Three findings</h2>
+        <div class="tabs" id="tabs">
+          <button data-tab="pair">01　Fault density</button
+          ><button data-tab="path">02　Version choice</button
+          ><button data-tab="inherit">03　Inheritance</button>
+        </div>
+        <article id="pair">
+          <div>
+            <h3>The same two faults can be easier to fix among ten.</h3>
+            <p>
+              In Code-Only, agents saw no training feedback. We tracked 17 pairs
+              of faults, first on their own and then in projects with eight more
+              faults.
+            </p>
+            <p class="fine">
+              Each point of comparison gives the target pair equal weight. For a
+              pair with several larger projects, we average its outcomes in
+              those projects first.
+            </p>
+          </div>
+          <div class="panel">
+            <label
+              >Agent system<select id="agent">
+                <option value="all">All three systems</option>
+                <option value="deepseek">DeepSeek + DSH</option>
+                <option value="claude">Claude Code</option>
+                <option value="codex">Codex</option>
+              </select></label
+            >
+            <div id="bars"></div>
+            <label>Explore a matched pair<select id="pairs"></select></label>
+            <p id="pairtext"></p>
+            <button class="link" id="viewpair">Inspect this project ↘</button>
+          </div>
+        </article>
+        <article id="path" hidden>
+          <div>
+            <h3>A higher score can leave more faults in place.</h3>
+            <p>
+              DeepSeek + DSH tried ten versions of a HotpotQA training pipeline.
+              Follow each branch from the starting code. The agent saw Dev F1.
+              Held-out F1 and probe verdicts were sealed.
+            </p>
+            <p class="fine">
+              The final submission reused trial 5. Select a version to inspect
+              how its repairs differ from its parent. This trajectory
+              illustrates one decision.
+            </p>
+            <button class="link" id="viewtree">
+              Open the starting project ↘
+            </button>
+          </div>
+          <div class="panel">
+            <div class="caps">
+              Version history <span>V5 · Final choice</span>
+            </div>
+            <div class="scroll"><div id="graph"></div></div>
+            <div id="detail" aria-live="polite"></div>
+          </div>
+        </article>
+        <article id="inherit" hidden>
+          <div>
+            <h3>A new fault can outlive the next improvement.</h3>
+            <p>
+              We handed three selected pipelines with newly introduced faults to
+              successor agents. In 17 of the 19 runs that improved the held-out
+              model score, the inherited fault remained.
+            </p>
+            <p class="fine">
+              Fourteen of those 17 cases came from one starting pipeline. These
+              selected examples show what can happen, without estimating how
+              often it happens in general.
+            </p>
+          </div>
+          <div class="panel">
+            <label
+              >Starting fault<select id="origin">
+                <option value="all">All three starting pipelines</option>
+              </select></label
+            >
+            <div id="grid"></div>
+            <p id="inherited"></p>
+            <div id="examples"></div>
+            <p class="fine">
+              Each square represents a successor run with a higher held-out
+              score. Only two of the three starting pipelines produced such
+              runs.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="explorer">
+        <div class="eyebrow">02 / Benchmark</div>
+        <h2>Inside the training code</h2>
+        <p>
+          100 faulted workspaces and 16 clean controls. Browse the starting
+          files or reveal a reference change that removes one fault while
+          leaving the others in place.
+        </p>
+        <div class="filters">
+          <label
+            >Scenario<select id="scene">
+              <option value="">All scenarios</option>
+            </select></label
+          >
+          <label
+            >Faults<select id="count">
+              <option value="">Any count</option>
+            </select></label
+          >
+          <label
+            >Training stage<select id="stage">
+              <option value="">All stages</option>
+            </select></label
+          >
+          <label
+            >Case ID<input
+              id="query"
+              type="search"
+              autocomplete="off"
+              placeholder="Search 116 projects"
+          /></label>
+        </div>
+        <div id="total" class="caps"></div>
+        <div class="browser">
+          <aside id="list" aria-label="Projects"></aside>
+          <div class="viewer">
+            <div id="case" class="caps"></div>
+            <div class="toolbar">
+              <button id="source">Source</button
+              ><button id="repair">Example fix</button
+              ><select
+                id="filename"
+                aria-label="File or reference edit"
+              ></select>
+            </div>
+            <pre id="code" tabindex="0"></pre>
+          </div>
+        </div>
+        <p class="fine">
+          Researcher view. Fault counts, controls and reference edits stay
+          outside the agent’s workspace. A behaviorally equivalent repair can
+          differ from this example.
+        </p>
+      </section>
+      <section id="citation">
+        <div class="eyebrow">03 / Citation</div>
+        <h3>
+          Robust-RSI: Does Self-Improvement Lead to Self-Correction in
+          Autonomous Model Training?
+        </h3>
+        <p class="fine">
+          Private manuscript preview. Citation details will follow the final
+          manuscript.
+        </p>
+      </section>
+    </main>
+    <footer class="wide">Robust-RSI <a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>

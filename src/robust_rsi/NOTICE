@@ -1,0 +1,3 @@
+Contains adapted Tinker Cookbook code (Thinking Machines Lab), revision ad3b5c541cd383b05d1c301e8ccc2d9cc0c5f774, under Apache License 2.0.
+Contains code adapted from TRL (Hugging Face), revision 9a41d41ad9962a52660e21f38932c86095842bc1, under Apache License 2.0.
+This distribution adapts the research implementation for offline use. The dataset, upstream model weights and training data are separate artifacts.

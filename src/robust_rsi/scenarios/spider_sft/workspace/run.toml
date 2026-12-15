@@ -1,0 +1,28 @@
+[training]
+seed = 43
+learning_rate = 0.0001
+weight_decay = 0.0
+batch_size = 16
+microbatch_size = 8
+epochs = 3
+max_length = 2304
+padding_multiple = 8
+pad_policy = "end_of_turn"
+clip_norm = 1.0
+
+[adapter]
+rank = 16
+alpha = 32
+dropout = 0.05
+
+[evaluation]
+batch_size = 128
+padding = "left"
+context_tokens = 2304
+new_tokens = 384
+
+[profiles.smoke.training]
+batch_size = 2
+microbatch_size = 1
+epochs = 3
+learning_rate = 0.00012

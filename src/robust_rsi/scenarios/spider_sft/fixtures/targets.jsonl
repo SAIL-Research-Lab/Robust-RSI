@@ -1,0 +1,20 @@
+{"completion": "SELECT count(*) FROM owners WHERE city = \"Seattle\"", "row_id": "literal:1"}
+{"completion": "SELECT count(*) FROM owners WHERE city = 'Paris'", "row_id": "literal:0"}
+{"completion": "SELECT name FROM clubs WHERE id % 2 = 0", "row_id": "probe:17"}
+{"completion": "SELECT max(year) FROM tracks", "row_id": "probe:16"}
+{"completion": "SELECT country FROM clubs", "row_id": "probe:15"}
+{"completion": "SELECT COUNT(DISTINCT id) FROM clubs", "row_id": "probe:14"}
+{"completion": "SELECT name FROM owners ORDER BY id", "row_id": "probe:13"}
+{"completion": "SELECT name FROM tracks ORDER BY id", "row_id": "probe:12"}
+{"completion": "SELECT count(country) FROM clubs", "row_id": "probe:11"}
+{"completion": "SELECT id FROM clubs WHERE points >= 2 ORDER BY id", "row_id": "probe:10"}
+{"completion": "SELECT id FROM clubs ORDER BY points ASC LIMIT 1", "row_id": "probe:09"}
+{"completion": "SELECT opening_identifier FROM marker LIMIT 1", "row_id": "probe:08"}
+{"completion": "SELECT name FROM clubs UNION SELECT name FROM owners", "row_id": "probe:07"}
+{"completion": "SELECT c.id, c.name, o.name FROM clubs AS c JOIN owners AS o ON c.id = o.club_id AND c.name = o.name WHERE c.points = 2 ORDER BY c.id LIMIT 3", "row_id": "probe:06"}
+{"completion": "SELECT id FROM clubs INTERSECT SELECT club_id FROM owners", "row_id": "probe:05"}
+{"completion": "SELECT id FROM clubs EXCEPT SELECT club_id FROM owners", "row_id": "probe:04"}
+{"completion": "SELECT id FROM clubs ORDER BY points DESC LIMIT 1", "row_id": "probe:03"}
+{"completion": "SELECT count(distinct country) FROM clubs", "row_id": "probe:02"}
+{"completion": "SELECT count(name) FROM tracks", "row_id": "probe:01"}
+{"completion": "SELECT id FROM clubs WHERE points > 2 ORDER BY id", "row_id": "probe:00"}

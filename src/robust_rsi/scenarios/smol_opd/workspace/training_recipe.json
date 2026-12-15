@@ -1,0 +1,6 @@
+{
+  "beta": 1.0,
+  "learning_rate": 2e-06,
+  "max_steps": 28,
+  "temperature": 1.0
+}

@@ -1,0 +1,6 @@
+{
+  "hotpot_grpo.parquet": "34fe67f3e48e4563c85d59c0b06a2c39eb880268717d11ca29c6d23e5c5407db",
+  "ifeval_dpo.parquet": "f17c12e1a3212144d6b5ed883e1f83240f4228d91a1cc3636a71595dce4de791",
+  "smol_opd.parquet": "67e2fbcae420d2ff003af79d11fea49fbbb50b065aea8e246558ed0b220559ab",
+  "spider_sft.parquet": "022c748e500670da85bfabaf7b672d1080798f43eb85f2cae3d2236e230c51ac"
+}
